@@ -40,10 +40,18 @@ const prefillNote = `Inputs are prefilled with QQQI's actual share price ($${liv
   1
 )}%) as of ${asOfText} — edit any field to model your own scenario.`;
 
+const nextExRaw =
+  qqqi?.projectedNext?.find((d) => d >= '2026-12-01') ?? qqqi?.projectedNext?.[0] ?? '2026-12-16';
+const nextExText = new Date(nextExRaw + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 export const metadata: Metadata = {
-  title: { absolute: 'QQQI Dividend Calculator 2026: Monthly Income' },
-  description:
-    'QQQI pays roughly $0.65 per share monthly with a ~14% yield (as of Aug 2026) and the next ex-dividend date projected near mid-September. This calculator projects NEOS Nasdaq-100 High Income ETF income, yield and DRIP reinvestment, with tax and NAV trade-offs explained.',
+  title: { absolute: 'QQQI Dividend Calculator & 2026 Ex-Dividend Dates' },
+  description: `QQQI pays monthly (~$${lastAmt.toFixed(2)}/share, ~${liveYield.toFixed(1)}% TTM yield as of ${asOfText}) with the next 2026 ex-dividend date projected around ${nextExText}. Model NEOS Nasdaq-100 High Income ETF cash flow, 2026 payout calendar, and DRIP.`,
   alternates: { canonical: PATH },
 };
 
@@ -87,6 +95,10 @@ const faqs = [
     a: 'Both sell covered calls on the Nasdaq-100. QYLD sells options covering nearly 100% of the portfolio, capping almost all upside. QQQI targets roughly 50% coverage, so it keeps more upside in strong rallies while still generating high income.',
   },
   {
+    q: 'When are QQQI’s 2026 ex-dividend dates and monthly payout schedule?',
+    a: `QQQI distributes monthly, usually going ex-dividend around the third Wednesday of each month. Following its ${qqqi?.lastExDate ?? '2026-10-21'} payout, the next projected ex-dividend date is around ${nextExText} — check the 2026 distribution schedule table below or verify with NEOS Investments.`,
+  },
+  {
     q: 'Is QQQI safe?',
     a: '“Safe” is relative. QQQI delivers high monthly income but carries real risks: upside is capped by the option strategy, fund NAV can erode when distributions exceed growth, and payouts vary with market volatility. It is not a cash substitute.',
   },
@@ -97,11 +109,11 @@ export default function QqqiPage() {
     <>
       <h1>QQQI Dividend Calculator (2026)</h1>
       <p className="lead">
-        QQQI (NEOS Nasdaq-100 High Income ETF) pays <strong>monthly</strong> — roughly{' '}
-        <strong>$0.65 per share</strong> — and yields around <strong>14% a year</strong> as of Aug
-        2026, with the next ex-dividend date projected near <strong>mid-September</strong>. This
-        calculator projects your cash flow, yield and DRIP reinvestment — with the trade-offs
-        explained honestly.
+        QQQI (NEOS Nasdaq-100 High Income ETF) pays <strong>monthly</strong> — recently{' '}
+        <strong>${lastAmt.toFixed(3)} per share</strong> — with a trailing yield around{' '}
+        <strong>{liveYield.toFixed(1)}%</strong> as of {asOfText} and the next 2026 ex-dividend
+        date projected near <strong>{nextExText}</strong>. This calculator projects your cash flow,
+        payout schedule, and DRIP reinvestment — with the trade-offs explained honestly.
       </p>
 
       <TickerStatsBar ticker="QQQI" />

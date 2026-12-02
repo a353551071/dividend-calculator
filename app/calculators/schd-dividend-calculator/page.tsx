@@ -31,10 +31,17 @@ const prefillNote = `Inputs are prefilled with SCHD's actual share price ($${liv
   1
 )}%) as of ${asOfText} — edit any field to model your own scenario.`;
 
+const nextExRaw = schd?.projectedNext?.[0] ?? '2026-12-10';
+const nextExText = new Date(nextExRaw + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 export const metadata: Metadata = {
-  title: { absolute: 'SCHD Dividend Calculator 2026: Yield & DRIP' },
-  description:
-    'SCHD pays quarterly with a ~3% yield, the next ex-dividend date projected around Sep 23, 2026. This calculator projects Schwab U.S. Dividend Equity ETF income, yield and DRIP reinvestment year by year. Free, no signup.',
+  title: { absolute: 'SCHD Dividend Calculator & 2026 Ex-Dividend Dates' },
+  description: `SCHD pays quarterly (~${liveYield.toFixed(1)}% yield as of ${asOfText}) with the next 2026 ex-dividend date projected around ${nextExText}. Calculate Schwab U.S. Dividend Equity ETF income, payout schedule, and DRIP compounding free.`,
   alternates: { canonical: PATH },
 };
 
@@ -56,6 +63,10 @@ const faqs = [
     a: 'Most of SCHD’s distributions are classified as qualified dividends, which are taxed at the lower long-term capital-gains rate for U.S. investors. Tax treatment depends on your jurisdiction; consult a tax professional.',
   },
   {
+    q: 'When is SCHD’s next 2026 ex-dividend date and payout schedule?',
+    a: `SCHD pays quarterly (March, June, September, and December). Following the ${schd?.lastExDate ?? '2026-09-23'} distribution, the next 2026 ex-dividend date is projected around ${nextExText}, with payout typically following a few business days later. Always confirm final dates on Schwab’s official distribution schedule.`,
+  },
+  {
     q: 'Does SCHD offer a DRIP?',
     a: 'Most brokers support dividend reinvestment (DRIP) for SCHD. The calculator above shows how reinvesting quarterly dividends compounds your position over time.',
   },
@@ -66,10 +77,11 @@ export default function SchdPage() {
     <>
       <h1>SCHD Dividend Calculator (2026)</h1>
       <p className="lead">
-        SCHD (Schwab U.S. Dividend Equity ETF) pays <strong>quarterly</strong> — the next
-        ex-dividend date is projected around <strong>Sep 23, 2026</strong> — with a trailing yield
-        near <strong>3%</strong> and roughly 10% annual dividend growth since its 2011 inception.
-        This calculator projects your SCHD income and DRIP reinvestment year by year.
+        SCHD (Schwab U.S. Dividend Equity ETF) pays <strong>quarterly</strong> — the next 2026
+        ex-dividend date is projected around <strong>{nextExText}</strong> — with a trailing yield
+        near <strong>{liveYield.toFixed(1)}%</strong> and roughly 10% annual dividend growth since its
+        2011 inception. This calculator projects your SCHD income, payout dates, and DRIP
+        reinvestment year by year.
       </p>
 
       <TickerStatsBar ticker="SCHD" />
