@@ -20,6 +20,17 @@ export default function Footer() {
               ratio. The engine is{' '}
               <Link href="/methodology">open source and verifiable</Link>.
             </p>
+            <p>
+              Explore our creative AI tool:{' '}
+              <a
+                href="https://createrapvideo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CreateRapVideo
+              </a>{' '}
+              — turn any photo into an AI rap music video.
+            </p>
             <p className="footer-badges">
               <a
                 href="https://www.saashub.com/dividend-payout-calculator?utm_source=badge&utm_campaign=badge&utm_content=dividend-payout-calculator&badge_variant=color&badge_kind=approved"
