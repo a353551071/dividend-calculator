@@ -1,0 +1,50 @@
+name: Auto Refresh Dividend Calendar Data
+
+on:
+  schedule:
+    # Twice weekly (Tue & Fri 03:00 UTC / 11:00 CST) to capture newly declared payouts and yields
+    - cron: '0 3 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-dividends:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Refresh Yahoo Finance dividend data
+        run: node scripts/refresh_dividends.mjs
+
+      - name: Commit, push, and ping IndexNow if changed
+        id: commit
+        run: |
+          git config --global user.name github-actions[bot]
+          git config --global user.email github-actions[bot]@users.noreply.github.com
+          git add data/dividends.json
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes to data/dividends.json."
+          else
+            git commit -m "chore(data): auto-refresh dividend calendar data ($(date -u +%Y-%m-%d))"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for Vercel deployment and notify Bing via IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          sleep 75
+          node scripts/indexnow.mjs \
+            https://www.dividendpayoutcalculator.com/dividend-calendar \
+            https://www.dividendpayoutcalculator.com/blog/schd-dividend-calendar \
+            https://www.dividendpayoutcalculator.com/blog/qqqi-dividend-calendar \
+            https://www.dividendpayoutcalculator.com/blog/jepi-dividend-calendar
