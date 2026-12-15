@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "tickers": {
     "JEPI": {
       "cadence": "monthly",
@@ -25,8 +25,8 @@
         "2027-01-30",
         "2027-03-01"
       ],
-      "price": 55.23,
-      "ttmYieldPct": 8.33,
+      "price": 54.03,
+      "ttmYieldPct": 8.52,
       "source": "Yahoo chart?events=div"
     },
     "SCHD": {
@@ -53,8 +53,8 @@
         "2027-06-24",
         "2027-09-23"
       ],
-      "price": 34.02,
-      "ttmYieldPct": 3.11,
+      "price": 33.04,
+      "ttmYieldPct": 3.2,
       "source": "Yahoo chart?events=div"
     },
     "QQQI": {
@@ -81,8 +81,8 @@
         "2027-01-13",
         "2027-02-10"
       ],
-      "price": 48.12,
-      "ttmYieldPct": 15.76,
+      "price": 47.2,
+      "ttmYieldPct": 16.07,
       "source": "Yahoo chart?events=div"
     },
     "JEPQ": {
@@ -109,8 +109,8 @@
         "2027-01-30",
         "2027-03-01"
       ],
-      "price": 52.86,
-      "ttmYieldPct": 13.31,
+      "price": 51.83,
+      "ttmYieldPct": 13.58,
       "source": "Yahoo chart?events=div"
     }
   }
